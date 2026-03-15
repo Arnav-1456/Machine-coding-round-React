@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+
+    <div class="bg-white rounded-2xl shadow-lg w-full max-w-md p-8">
+
+      <h1 class="text-2xl font-bold text-gray-800 mb-1">Contact Us</h1>
+      <p class="text-sm text-gray-500 mb-6">
+        Have a question or feedback? We'd love to hear from you.
+      </p>
+
+      <form
+        action="https://questions.greatfrontend.com/api/questions/contact-form"
+        method="post"
+        class="flex flex-col gap-5"
+      >
+
+        <!-- Name -->
+        <div class="flex flex-col gap-1">
+          <label for="name" class="text-sm font-medium text-gray-700">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your full name"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col gap-1">
+          <label for="email" class="text-sm font-medium text-gray-700">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+          />
+        </div>
+
+        <!-- Message -->
+        <div class="flex flex-col gap-1">
+          <label for="message" class="text-sm font-medium text-gray-700">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Write your message here…"
+            class="border border-gray-300 rounded-lg px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 resize-y focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm rounded-lg py-3 transition"
+        >
+          Send
+        </button>
+
+      </form>
+    </div>
+
+  </body>
+</html>

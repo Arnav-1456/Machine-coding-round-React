@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accordion Component</title>
+    <style>
+      /* ── Reset & Base ─────────────────────────────────────── */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: #f0f2f5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 3rem 1rem;
+        color: #1a1a2e;
+      }
+
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #6c63ff, #e743b5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 2.5rem;
+        font-size: 0.95rem;
+      }
+
+      /* ── Accordion Wrapper ───────────────────────────────── */
+      .accordion {
+        width: 100%;
+        max-width: 680px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* ── Individual Item ─────────────────────────────────── */
+      .accordion-item {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+        transition: box-shadow 0.25s ease;
+      }
+
+      .accordion-item:hover {
+        box-shadow: 0 4px 20px rgba(108, 99, 255, 0.15);
+      }
+
+      .accordion-item.open {
+        box-shadow: 0 4px 24px rgba(108, 99, 255, 0.2);
+      }
+
+      /* ── Trigger Button ──────────────────────────────────── */
+      .accordion-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 1.4rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1a1a2e;
+        transition: background 0.2s ease;
+        gap: 1rem;
+      }
+
+      .accordion-trigger:hover {
+        background: #f5f4ff;
+      }
+
+      .accordion-trigger:focus-visible {
+        outline: 3px solid #6c63ff;
+        outline-offset: -3px;
+        border-radius: 12px;
+      }
+
+      /* ── Chevron Icon ────────────────────────────────────── */
+      .chevron {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: #6c63ff;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .accordion-item.open .chevron {
+        transform: rotate(180deg);
+      }
+
+      /* ── Content Panel ───────────────────────────────────── */
+      .accordion-content {
+        /* Hidden by default using max-height animation */
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                    padding 0.25s ease;
+      }
+
+      .accordion-item.open .accordion-content {
+        max-height: 600px; /* large enough for any content */
+      }
+
+      .accordion-body {
+        padding: 0 1.4rem 1.25rem;
+        color: #444;
+        line-height: 1.7;
+        font-size: 0.95rem;
+        border-top: 1px solid #f0eeff;
+      }
+
+      .accordion-body code {
+        background: #f5f4ff;
+        color: #6c63ff;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        font-family: 'Courier New', monospace;
+      }
+
+      .accordion-body ul {
+        margin: 0.5rem 0 0 1.2rem;
+      }
+
+      .accordion-body li {
+        margin-bottom: 0.3rem;
+      }
+
+      /* ── Keyboard hint ───────────────────────────────────── */
+      .hint {
+        margin-top: 1.5rem;
+        font-size: 0.8rem;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Accordion</h1>
+    <p class="subtitle">Click any section to expand or collapse it.</p>
+
+    <div class="accordion" id="accordion" role="list">
+
+      <!-- Item 1 -->
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="panel-1"
+          id="btn-1"
+        >
+          <span>What is an Accordion component?</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div
+          class="accordion-content"
+          id="panel-1"
+          role="region"
+          aria-labelledby="btn-1"
+        >
+          <div class="accordion-body">
+            <p>
+              An <strong>Accordion</strong> is a UI pattern that shows a list of
+              vertically stacked sections. Each section has a <em>title</em> (always
+              visible) and a <em>content panel</em> that is revealed or hidden when
+              the title is clicked.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="panel-2"
+          id="btn-2"
+        >
+          <span>HTML, CSS &amp; JavaScript — the core triad</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div
+          class="accordion-content"
+          id="panel-2"
+          role="region"
+          aria-labelledby="btn-2"
+        >
+          <div class="accordion-body">
+            <ul>
+              <li><code>&lt;button&gt;</code> — keyboard accessible trigger</li>
+              <li><code>aria-expanded</code> — communicates open/closed state to screen readers</li>
+              <li><code>max-height</code> CSS transition — smooth open/close animation</li>
+              <li>Vanilla JS toggle — no framework required</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="panel-3"
+          id="btn-3"
+        >
+          <span>Keyboard &amp; Accessibility support</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div
+          class="accordion-content"
+          id="panel-3"
+          role="region"
+          aria-labelledby="btn-3"
+        >
+          <div class="accordion-body">
+            <p>This accordion is fully keyboard-navigable:</p>
+            <ul>
+              <li><strong>Tab</strong> — move focus between section triggers</li>
+              <li><strong>Enter / Space</strong> — toggle the focused section</li>
+              <li>Screen readers hear the correct <code>aria-expanded</code> state</li>
+              <li>Each panel is a landmark <code>region</code> linked to its button</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="panel-4"
+          id="btn-4"
+        >
+          <span>Why sections are independent</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div
+          class="accordion-content"
+          id="panel-4"
+          role="region"
+          aria-labelledby="btn-4"
+        >
+          <div class="accordion-body">
+            <p>
+              Unlike a "single-open" accordion, here each section manages its own
+              open/closed state independently. This means you can have <em>multiple
+              sections open at the same time</em>, which is better for reading or
+              comparing content across sections.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="accordion-item" role="listitem">
+        <button
+          class="accordion-trigger"
+          aria-expanded="false"
+          aria-controls="panel-5"
+          id="btn-5"
+        >
+          <span>Bonus UX enhancements included ✨</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div
+          class="accordion-content"
+          id="panel-5"
+          role="region"
+          aria-labelledby="btn-5"
+        >
+          <div class="accordion-body">
+            <ul>
+              <li>Smooth <strong>max-height CSS transition</strong> for open/close</li>
+              <li>Animated <strong>chevron rotation</strong> (180° on open)</li>
+              <li>Subtle <strong>box-shadow lift</strong> on hover &amp; open state</li>
+              <li>Visible <strong>focus-visible ring</strong> for keyboard users</li>
+              <li>All sections start <strong>collapsed</strong> by default</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.accordion -->
+
+    <p class="hint">⌨️ Tip: you can also use <kbd>Tab</kbd> + <kbd>Enter</kbd> to operate the accordion with your keyboard.</p>
+
+    <script>
+      /**
+       * Accordion — Vanilla JS
+       * Each item is independent; clicking its button toggles open/closed.
+       */
+      document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.accordion-item');
+          const isOpen = item.classList.contains('open');
+
+          // Toggle this item
+          item.classList.toggle('open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+    </script>
+  </body>
+</html>
